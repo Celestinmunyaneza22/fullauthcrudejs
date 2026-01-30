@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User List</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h2>Users</h2>
+
+<a href="/users/create">Add User</a> |
+<a href="/logout">Logout</a>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+
+    <% users.forEach(user => { %>
+        <tr>
+            <td><%= user.name %></td>
+            <td><%= user.email %></td>
+            <td>
+                <a href="/users/edit/<%= user.id %>">Edit</a>
+                <a href="/users/delete/<%= user.id %>"
+                   onclick="return confirm('Delete this user?')">
+                   Delete
+                </a>
+            </td>
+        </tr>
+    <% }) %>
+</table>
+
+</body>
+</html>
